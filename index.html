@@ -79,6 +79,52 @@
     @media(max-width:900px){.desktop-nav,.talk-btn{display:none}.menu-toggle{display:grid;place-items:center}.site-header{height:86px}.hero-content{min-height:calc(100svh - 86px);padding-bottom:150px}.hero-shade{background:linear-gradient(90deg,rgba(8,15,12,.78),rgba(8,15,12,.25)),linear-gradient(0deg,rgba(6,12,9,.7),transparent 55%)}}
     @media(max-width:600px){.site-header{height:76px}.brand-mark{width:34px;height:34px}.brand-name{font-size:20px}.hero-content{min-height:calc(100svh - 76px);align-items:center;padding-top:0;padding-bottom:140px}.hero-copy{padding-top:8px}.eyebrow{font-size:9px;margin-bottom:21px}h1{font-size:clamp(4rem,17vw,5.6rem);line-height:.91}.hero-description{font-size:12px;line-height:1.85;max-width:350px;margin-top:23px}.cta-row{gap:19px;flex-wrap:wrap;margin-top:27px}.primary-cta{padding:14px 18px;font-size:10px}.watch-btn{font-size:10px;gap:9px}.play-ring{width:42px;height:42px}.hero-bottom{bottom:23px}.scroll-cue{font-size:8px;gap:9px}.scroll-line{height:34px}.socials{gap:8px}.socials a{width:25px;font-size:15px}.sound-btn{top:-45px;font-size:9px}.video-modal{padding:16px}.modal-panel{aspect-ratio:16/10}.hero-video{object-position:57% center}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+    /* Full-page sections */
+    .content-section{position:relative;padding:112px 0;background:#f3f1e9;color:#172019;scroll-margin-top:24px}
+    .section-inner{max-width:1440px;margin:0 auto;padding:0 24px}
+    .section-kicker{display:flex;align-items:center;gap:12px;color:#8b6a22;font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+    .section-kicker:before{content:"";width:30px;height:1px;background:var(--gold)}
+    .section-heading{max-width:800px;margin:22px 0 0;font:700 clamp(2.8rem,6vw,5.6rem)/.98 "Outfit",sans-serif;letter-spacing:-.055em}
+    .section-heading em{font-style:normal;color:#b58a2b}
+    .section-lead{max-width:580px;color:#647066;font-size:14px;line-height:1.9}
+    .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:end}
+    .about-note{border-left:2px solid var(--gold);padding:5px 0 5px 25px;margin-bottom:8px}
+    .about-note strong{display:block;font:600 23px/1.25 "Outfit",sans-serif;margin-bottom:12px}
+    .about-note p{margin:0;color:#647066;font-size:13px;line-height:1.9}
+    .services-section{background:#172019;color:#fff}
+    .services-section .section-kicker{color:var(--gold)}
+    .services-section .section-heading{max-width:720px}
+    .services-section .section-lead{color:rgba(255,255,255,.65)}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:54px}
+    .service-card{min-height:250px;padding:30px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.035);transition:transform .25s,border-color .25s,background .25s}
+    .service-card:hover{transform:translateY(-6px);border-color:rgba(244,186,59,.65);background:rgba(255,255,255,.07)}
+    .service-number{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.15em}
+    .service-card h3{margin:40px 0 12px;font:600 25px "Outfit",sans-serif}
+    .service-card p{margin:0;color:rgba(255,255,255,.62);font-size:12px;line-height:1.85}
+    .stories-section{background:#e6e4da}
+    .story-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:48px}
+    .story-card{position:relative;min-height:340px;overflow:hidden;background:linear-gradient(135deg,#667a6c,#283c32);color:#fff;padding:30px;display:flex;flex-direction:column;justify-content:flex-end}
+    .story-card:nth-child(2){background:linear-gradient(135deg,#b7a47a,#5c5542)}
+    .story-card:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,12,8,.78),transparent 75%)}
+    .story-card>*{position:relative}
+    .story-tag{font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#f4c65f}
+    .story-card h3{max-width:520px;margin:12px 0 8px;font:650 clamp(1.8rem,3vw,2.8rem)/1.05 "Outfit",sans-serif}
+    .story-card p{max-width:440px;margin:0;color:rgba(255,255,255,.76);font-size:12px;line-height:1.8}
+    .contact-section{background:#f4ba3b;color:#171b14;padding:92px 0}
+    .contact-layout{display:flex;align-items:center;justify-content:space-between;gap:30px}
+    .contact-section .section-kicker{color:#5b481d}
+    .contact-section .section-kicker:before{background:#5b481d}
+    .contact-section .section-heading{max-width:740px;margin-top:18px}
+    .contact-copy{max-width:460px;color:rgba(23,27,20,.72);font-size:13px;line-height:1.85}
+    .contact-link{display:inline-flex;align-items:center;gap:15px;margin-top:18px;padding:15px 21px;border:1px solid rgba(23,27,20,.55);border-radius:999px;color:#171b14;text-decoration:none;font-size:11px;font-weight:800;transition:background .2s,color .2s}
+    .contact-link:hover{background:#171b14;color:#fff}
+    .site-footer{padding:28px 24px;background:#101511;color:rgba(255,255,255,.55);font-size:10px;letter-spacing:.08em}
+    .footer-inner{max-width:1440px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .footer-inner a{color:#fff;text-decoration:none}
+    .scroll-cue{color:rgba(255,255,255,.75);text-decoration:none}
+    @media(max-width:760px){.content-section{padding:78px 0}.about-grid,.story-grid{grid-template-columns:1fr;gap:28px}.service-grid{grid-template-columns:1fr;gap:10px;margin-top:35px}.service-card{min-height:205px;padding:24px}.service-card h3{margin-top:25px}.story-card{min-height:290px}.contact-layout{align-items:flex-start;flex-direction:column}.contact-section{padding:75px 0}}
+
   </style>
 </head>
 <body>
@@ -122,7 +168,7 @@
         </div>
       </section>
       <div class="hero-bottom">
-        <div class="scroll-cue"><span class="scroll-line"></span><span>SCROLL DOWN</span><i class="ri-arrow-down-line"></i></div>
+        <a class="scroll-cue" href="#about" aria-label="Scroll to About section"><span class="scroll-line"></span><span>SCROLL DOWN</span><i class="ri-arrow-down-line"></i></a>
         <div class="socials" aria-label="Social links">
           <a href="https://www.instagram.com/" aria-label="Instagram" target="_blank" rel="noreferrer"><i class="ri-instagram-line"></i></a>
           <a href="https://www.facebook.com/" aria-label="Facebook" target="_blank" rel="noreferrer"><i class="ri-facebook-fill"></i></a>
@@ -133,6 +179,60 @@
       </div>
     </div>
   </main>
+
+
+  <section class="content-section" id="about" aria-labelledby="about-title">
+    <div class="section-inner about-grid">
+      <div>
+        <div class="section-kicker">A little about us</div>
+        <h2 class="section-heading" id="about-title">The world is wide.<br><em>Make it yours.</em></h2>
+      </div>
+      <div class="about-note">
+        <strong>We believe the best journeys change the way you see everything.</strong>
+        <p>SUMMIT is built around the spirit of discovery. From quiet escapes to ambitious adventures, we help turn the places you imagine into experiences worth remembering.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section services-section" id="services" aria-labelledby="services-title">
+    <div class="section-inner">
+      <div class="section-kicker">What we do</div>
+      <h2 class="section-heading" id="services-title">A better way to <em>get out there.</em></h2>
+      <p class="section-lead">Thoughtful planning, distinctive destinations and journeys shaped around what matters to you.</p>
+      <div class="service-grid">
+        <article class="service-card"><span class="service-number">01 / DISCOVER</span><h3>Find your place</h3><p>Explore inspiring destinations and uncover experiences beyond the usual routes.</p></article>
+        <article class="service-card"><span class="service-number">02 / PLAN</span><h3>Make it personal</h3><p>Bring the details together with a considered itinerary shaped around your interests.</p></article>
+        <article class="service-card"><span class="service-number">03 / EXPERIENCE</span><h3>Go further</h3><p>Travel with room for spontaneity, meaningful moments and stories to take home.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section stories-section" id="stories" aria-labelledby="stories-title">
+    <div class="section-inner">
+      <div class="section-kicker">Notes from the journey</div>
+      <h2 class="section-heading" id="stories-title">Stories begin <em>out there.</em></h2>
+      <div class="story-grid">
+        <article class="story-card"><span class="story-tag">The great outdoors</span><h3>Find a new perspective.</h3><p>Take the longer trail, follow the morning light and see familiar things differently.</p></article>
+        <article class="story-card"><span class="story-tag">Slow travel</span><h3>Leave space for wonder.</h3><p>Sometimes the best part of a journey is the moment you didn't plan.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact" aria-labelledby="contact-title">
+    <div class="section-inner contact-layout">
+      <div>
+        <div class="section-kicker">Your next chapter</div>
+        <h2 class="section-heading" id="contact-title">Where will you go next?</h2>
+      </div>
+      <div>
+        <p class="contact-copy">Have a destination in mind or just need a little inspiration? Start a conversation and let's explore the possibilities.</p>
+        <a class="contact-link" href="mailto:hello@summit.example">LET'S TALK <i class="ri-arrow-up-right-line"></i></a>
+      </div>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="footer-inner"><span>© <span id="footerYear">2026</span> SUMMIT. GO BEYOND THE ORDINARY.</span><a href="#home">BACK TO TOP ↑</a></div>
+  </footer>
 
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" aria-hidden="true">
@@ -159,6 +259,8 @@
   <script>
     (() => {
       const body = document.body;
+      const footerYear = document.getElementById('footerYear');
+      if (footerYear) footerYear.textContent = new Date().getFullYear();
       const ambient = document.getElementById('ambientVideo');
       const soundToggle = document.getElementById('soundToggle');
       const menuOpen = document.getElementById('menuOpen');
