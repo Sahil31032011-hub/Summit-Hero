@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101511" />
+  <meta name="description" content="SUMMIT — journeys that awaken curiosity and create unforgettable experiences." />
+  <title>SUMMIT — Explore. Dream. Discover.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{--gold:#F4BA3B;--ink:#101511;--muted:rgba(255,255,255,.72);--line:rgba(255,255,255,.2)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--ink);color:#fff;font-family:"Plus Jakarta Sans",sans-serif;overflow-x:hidden}
+    button,a{-webkit-tap-highlight-color:transparent}
+    button{font:inherit}
+    .display{font-family:"Outfit",sans-serif}
+    .hero{position:relative;isolation:isolate;min-height:100svh;overflow:hidden;background:#18221d}
+    .hero-video,.hero-shade{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+    .hero-video{object-fit:cover;object-position:center 48%;filter:saturate(.83);transform:scale(1.025)}
+    .hero-shade{z-index:-1;background:linear-gradient(90deg,rgba(8,15,12,.78) 0%,rgba(8,15,12,.48) 43%,rgba(8,15,12,.12) 100%),linear-gradient(0deg,rgba(6,12,9,.68) 0%,transparent 35%,rgba(6,12,9,.28) 100%),radial-gradient(ellipse at 68% 42%,transparent 15%,rgba(5,10,8,.25) 100%)}
+    .site-header{height:104px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:20}
+    .brand{display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+    .brand-mark{width:39px;height:39px;display:block}
+    .brand-name{font-family:"Outfit",sans-serif;font-size:23px;font-weight:800;letter-spacing:.16em}
+    .desktop-nav{display:flex;align-items:center;gap:clamp(22px,3vw,46px)}
+    .nav-link{position:relative;color:rgba(255,255,255,.8);font-size:12px;font-weight:700;letter-spacing:.04em;text-decoration:none;transition:color .25s}
+    .nav-link:after{content:"";position:absolute;left:0;right:100%;bottom:-9px;height:1px;background:var(--gold);transition:right .3s}
+    .nav-link:hover,.nav-link.active{color:#fff}
+    .nav-link:hover:after,.nav-link.active:after{right:0}
+    .talk-btn{display:inline-flex;align-items:center;gap:13px;padding:13px 21px;border:1px solid rgba(255,255,255,.52);border-radius:999px;color:#fff;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.02em;transition:background .25s,border-color .25s,transform .25s}
+    .talk-btn:hover{background:rgba(255,255,255,.13);border-color:#fff;transform:translateY(-2px)}
+    .talk-btn i{font-size:16px}
+    .menu-toggle{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:22px;cursor:pointer;backdrop-filter:blur(14px)}
+    .hero-content{min-height:calc(100svh - 104px);display:flex;align-items:center;padding-top:12px;padding-bottom:130px}
+    .hero-copy{max-width:760px}
+    .eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:24px;color:rgba(255,255,255,.82);font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:35px;height:1px;background:var(--gold)}
+    h1{margin:0;font-family:"Outfit",sans-serif;font-size:clamp(4.2rem,8.3vw,7.2rem);font-weight:800;line-height:.88;letter-spacing:-.065em}
+    h1 span{color:var(--gold);text-shadow:0 0 34px rgba(244,186,59,.2)}
+    .hero-description{max-width:470px;margin:29px 0 0;color:rgba(255,255,255,.78);font-size:14px;line-height:1.9;font-weight:500}
+    .cta-row{display:flex;align-items:center;gap:28px;margin-top:34px}
+    .primary-cta{display:inline-flex;align-items:center;gap:18px;padding:16px 23px;border-radius:999px;background:var(--gold);color:#1a1a14;text-decoration:none;font-size:11px;font-weight:800;box-shadow:0 8px 28px rgba(244,186,59,.17);transition:transform .25s,box-shadow .25s}
+    .primary-cta:hover{transform:translateY(-3px);box-shadow:0 12px 34px rgba(244,186,59,.3)}
+    .primary-cta i{font-size:17px}
+    .watch-btn{display:inline-flex;align-items:center;gap:12px;border:0;background:transparent;color:#fff;cursor:pointer;font-size:11px;font-weight:800}
+    .play-ring{width:47px;height:47px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.65);border-radius:50%;font-size:16px;transition:background .25s,border-color .25s,transform .25s}
+    .watch-btn:hover .play-ring{background:rgba(255,255,255,.16);border-color:#fff;transform:scale(1.07)}
+    .hero-bottom{position:absolute;left:0;right:0;bottom:34px;display:flex;align-items:flex-end;justify-content:space-between;z-index:5}
+    .scroll-cue{display:flex;align-items:center;gap:13px;color:rgba(255,255,255,.75);font-size:9px;font-weight:800;letter-spacing:.2em}
+    .scroll-line{height:42px;width:1px;background:linear-gradient(to bottom,var(--gold),rgba(244,186,59,0))}
+    .scroll-cue i{font-size:14px;color:var(--gold);animation:drift 1.7s ease-in-out infinite}
+    @keyframes drift{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+    .socials{display:flex;align-items:center;gap:20px}
+    .socials a,.sound-btn{width:30px;height:30px;display:grid;place-items:center;border:0;background:transparent;color:rgba(255,255,255,.8);font-size:17px;text-decoration:none;transition:color .2s,transform .2s;cursor:pointer}
+    .socials a:hover,.sound-btn:hover{color:var(--gold);transform:translateY(-2px)}
+    .sound-btn{position:absolute;right:0;top:-52px;width:auto;display:flex;gap:8px;font-size:10px;letter-spacing:.12em;font-weight:800}
+    .sound-btn i{font-size:17px}
+    .drawer-backdrop{position:fixed;inset:0;z-index:29;background:rgba(4,9,7,.58);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+    .mobile-drawer{position:fixed;z-index:30;top:0;right:0;width:min(88vw,420px);height:100svh;padding:30px;background:rgba(15,24,19,.91);border-left:1px solid rgba(255,255,255,.14);backdrop-filter:blur(24px);transform:translateX(105%);transition:transform .38s cubic-bezier(.22,.8,.25,1);display:flex;flex-direction:column}
+    body.drawer-open .drawer-backdrop{opacity:1;visibility:visible}
+    body.drawer-open .mobile-drawer{transform:translateX(0)}
+    .drawer-top{display:flex;justify-content:space-between;align-items:center}
+    .drawer-close{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:transparent;color:#fff;font-size:22px;cursor:pointer}
+    .drawer-links{display:flex;flex-direction:column;gap:0;margin-top:65px}
+    .drawer-links a{padding:17px 0;border-bottom:1px solid rgba(255,255,255,.13);color:#fff;text-decoration:none;font-family:"Outfit",sans-serif;font-size:30px;font-weight:600;letter-spacing:-.03em}
+    .drawer-links a span{float:right;color:var(--gold);font:500 11px "Plus Jakarta Sans",sans-serif;margin-top:12px}
+    .drawer-foot{margin-top:auto;color:rgba(255,255,255,.55);font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+    .video-modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:rgba(4,8,6,.88);backdrop-filter:blur(16px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+    .video-modal.open{opacity:1;visibility:visible}
+    .modal-panel{position:relative;width:min(1100px,100%);aspect-ratio:16/9;background:#050807;border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 100px rgba(0,0,0,.5);transform:scale(.97);transition:transform .3s}
+    .video-modal.open .modal-panel{transform:scale(1)}
+    .modal-panel video{width:100%;height:100%;object-fit:contain;background:#050807}
+    .modal-close{position:absolute;right:0;top:-54px;width:42px;height:42px;border:1px solid rgba(255,255,255,.4);border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:23px;cursor:pointer}
+    @media(max-width:900px){.desktop-nav,.talk-btn{display:none}.menu-toggle{display:grid;place-items:center}.site-header{height:86px}.hero-content{min-height:calc(100svh - 86px);padding-bottom:150px}.hero-shade{background:linear-gradient(90deg,rgba(8,15,12,.78),rgba(8,15,12,.25)),linear-gradient(0deg,rgba(6,12,9,.7),transparent 55%)}}
+    @media(max-width:600px){.site-header{height:76px}.brand-mark{width:34px;height:34px}.brand-name{font-size:20px}.hero-content{min-height:calc(100svh - 76px);align-items:center;padding-top:0;padding-bottom:140px}.hero-copy{padding-top:8px}.eyebrow{font-size:9px;margin-bottom:21px}h1{font-size:clamp(4rem,17vw,5.6rem);line-height:.91}.hero-description{font-size:12px;line-height:1.85;max-width:350px;margin-top:23px}.cta-row{gap:19px;flex-wrap:wrap;margin-top:27px}.primary-cta{padding:14px 18px;font-size:10px}.watch-btn{font-size:10px;gap:9px}.play-ring{width:42px;height:42px}.hero-bottom{bottom:23px}.scroll-cue{font-size:8px;gap:9px}.scroll-line{height:34px}.socials{gap:8px}.socials a{width:25px;font-size:15px}.sound-btn{top:-45px;font-size:9px}.video-modal{padding:16px}.modal-panel{aspect-ratio:16/10}.hero-video{object-position:57% center}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <main class="hero" id="home">
+    <video class="hero-video" id="ambientVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+      <source src="https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/summit-hero-1.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+      <header class="site-header">
+        <a class="brand" href="#home" aria-label="SUMMIT home">
+          <svg class="brand-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4 37.5 17.5 15l7.2 11.3 5.2-8.1L44 37.5H4Z" stroke="white" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="m14.4 37.5 10.3-16 10.2 16M17.5 15l3.1 4.8" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="m29.9 18.2 2.3-3.6 2.3 3.6" stroke="#F4BA3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand-name">SUMMIT</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#home">Home</a>
+          <a class="nav-link" href="#about">About</a>
+          <a class="nav-link" href="#services">Services</a>
+          <a class="nav-link" href="#stories">Stories</a>
+          <a class="nav-link" href="#contact">Contact</a>
+        </nav>
+        <a class="talk-btn" href="mailto:hello@summit.example">Let's Talk <i class="ri-arrow-up-right-line"></i></a>
+        <button class="menu-toggle" id="menuOpen" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer"><i class="ri-menu-3-line"></i></button>
+      </header>
+
+      <section class="hero-content" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow">Find your next horizon</div>
+          <h1 id="hero-title">Explore.<br />Dream.<br /><span>Discover.</span></h1>
+          <p class="hero-description">We inspire journeys that awaken curiosity and create unforgettable experiences.</p>
+          <div class="cta-row">
+            <a class="primary-cta" href="mailto:hello@summit.example">Start Your Journey <i class="ri-arrow-up-right-line"></i></a>
+            <button class="watch-btn" id="watchVideo" type="button" aria-haspopup="dialog">
+              <span class="play-ring"><i class="ri-play-fill"></i></span><span>Watch Video</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <div class="hero-bottom">
+        <div class="scroll-cue"><span class="scroll-line"></span><span>SCROLL DOWN</span><i class="ri-arrow-down-line"></i></div>
+        <div class="socials" aria-label="Social links">
+          <a href="https://www.instagram.com/" aria-label="Instagram" target="_blank" rel="noreferrer"><i class="ri-instagram-line"></i></a>
+          <a href="https://www.facebook.com/" aria-label="Facebook" target="_blank" rel="noreferrer"><i class="ri-facebook-fill"></i></a>
+          <a href="https://x.com/" aria-label="X" target="_blank" rel="noreferrer"><i class="ri-twitter-x-line"></i></a>
+          <a href="https://www.google.com/" aria-label="Website" target="_blank" rel="noreferrer"><i class="ri-global-line"></i></a>
+        </div>
+        <button class="sound-btn" id="soundToggle" type="button" aria-label="Unmute background video"><i class="ri-volume-mute-line"></i><span>SOUND OFF</span></button>
+      </div>
+    </div>
+  </main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="drawer-top">
+      <a class="brand" href="#home"><span class="brand-name">SUMMIT</span></a>
+      <button class="drawer-close" id="menuClose" aria-label="Close navigation menu"><i class="ri-close-line"></i></button>
+    </div>
+    <nav class="drawer-links">
+      <a href="#home">Home <span>01</span></a><a href="#about">About <span>02</span></a><a href="#services">Services <span>03</span></a><a href="#stories">Stories <span>04</span></a><a href="#contact">Contact <span>05</span></a>
+    </nav>
+    <div class="drawer-foot">Go beyond the ordinary · SUMMIT</div>
+  </aside>
+
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="SUMMIT showreel">
+    <div class="modal-panel">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close video"><i class="ri-close-line"></i></button>
+      <video id="showreel" controls playsinline preload="metadata">
+        <source src="https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/summit-hero-1.mp4" type="video/mp4" />
+        Your browser does not support HTML video.
+      </video>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const body = document.body;
+      const ambient = document.getElementById('ambientVideo');
+      const soundToggle = document.getElementById('soundToggle');
+      const menuOpen = document.getElementById('menuOpen');
+      const menuClose = document.getElementById('menuClose');
+      const drawer = document.getElementById('mobileDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      const modal = document.getElementById('videoModal');
+      const showreel = document.getElementById('showreel');
+      const watch = document.getElementById('watchVideo');
+      const modalClose = document.getElementById('modalClose');
+      let previousFocus = null;
+
+      soundToggle.addEventListener('click', () => {
+        ambient.muted = !ambient.muted;
+        const on = !ambient.muted;
+        soundToggle.innerHTML = on
+          ? '<i class="ri-volume-up-line"></i><span>SOUND ON</span>'
+          : '<i class="ri-volume-mute-line"></i><span>SOUND OFF</span>';
+        soundToggle.setAttribute('aria-label', on ? 'Mute background video' : 'Unmute background video');
+        if (on) ambient.play().catch(() => {});
+      });
+
+      function openDrawer() {
+        body.classList.add('drawer-open');
+        menuOpen.setAttribute('aria-expanded', 'true');
+        drawer.setAttribute('aria-hidden', 'false');
+        menuClose.focus();
+      }
+      function closeDrawer() {
+        body.classList.remove('drawer-open');
+        menuOpen.setAttribute('aria-expanded', 'false');
+        drawer.setAttribute('aria-hidden', 'true');
+        menuOpen.focus();
+      }
+      menuOpen.addEventListener('click', openDrawer);
+      menuClose.addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+      drawer.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        body.classList.remove('drawer-open');
+        menuOpen.setAttribute('aria-expanded', 'false');
+        drawer.setAttribute('aria-hidden', 'true');
+      }));
+
+      function openModal() {
+        previousFocus = document.activeElement;
+        modal.classList.add('open');
+        ambient.pause();
+        showreel.currentTime = 0;
+        showreel.play().catch(() => {});
+        modalClose.focus();
+      }
+      function closeModal() {
+        modal.classList.remove('open');
+        showreel.pause();
+        showreel.currentTime = 0;
+        if (!ambient.muted) ambient.play().catch(() => {});
+        if (previousFocus) previousFocus.focus();
+      }
+      watch.addEventListener('click', openModal);
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          if (modal.classList.contains('open')) closeModal();
+          if (body.classList.contains('drawer-open')) closeDrawer();
+        }
+      });
+
+      const navLinks = document.querySelectorAll('.desktop-nav .nav-link');
+      navLinks.forEach(link => link.addEventListener('click', () => {
+        navLinks.forEach(item => item.classList.remove('active'));
+        link.classList.add('active');
+      }));
+    })();
+  </script>
+</body>
+</html>
