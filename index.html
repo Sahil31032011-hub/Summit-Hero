@@ -89,7 +89,7 @@
     .section-heading em{font-style:normal;color:#b58a2b}
     .section-lead{max-width:580px;color:#647066;font-size:14px;line-height:1.9}
     .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:end}
-    .about-note{border-left:2px solid var(--gold);padding:5px 0 5px 25px;margin-bottom:8px}
+    .about-note{border-left:2px solid var(--gold);padding:5px 0 5px 25px;margin-bottom:8px}.about-image{display:block;width:100%;height:270px;object-fit:cover;margin:0 0 24px;border-radius:3px;box-shadow:0 18px 45px rgba(16,21,17,.16)}
     .about-note strong{display:block;font:600 23px/1.25 "Outfit",sans-serif;margin-bottom:12px}
     .about-note p{margin:0;color:#647066;font-size:13px;line-height:1.9}
     .services-section{background:#172019;color:#fff}
@@ -104,7 +104,7 @@
     .service-card p{margin:0;color:rgba(255,255,255,.62);font-size:12px;line-height:1.85}
     .stories-section{background:#e6e4da}
     .story-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:48px}
-    .story-card{position:relative;min-height:340px;overflow:hidden;background:linear-gradient(135deg,#667a6c,#283c32);color:#fff;padding:30px;display:flex;flex-direction:column;justify-content:flex-end}
+    .story-card{position:relative;min-height:340px;overflow:hidden;background-size:cover;background-position:center;color:#fff;padding:30px;display:flex;flex-direction:column;justify-content:flex-end}.story-card:first-child{background-image:url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85")}.story-card:nth-child(2){background-image:url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1100&q=85")}
     .story-card:nth-child(2){background:linear-gradient(135deg,#b7a47a,#5c5542)}
     .story-card:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,12,8,.78),transparent 75%)}
     .story-card>*{position:relative}
@@ -188,6 +188,7 @@
         <h2 class="section-heading" id="about-title">The world is wide.<br><em>Make it yours.</em></h2>
       </div>
       <div class="about-note">
+        <img class="about-image" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85" alt="Wide open mountain landscape beneath a dramatic sky" loading="lazy" />
         <strong>We believe the best journeys change the way you see everything.</strong>
         <p>SUMMIT is built around the spirit of discovery. From quiet escapes to ambitious adventures, we help turn the places you imagine into experiences worth remembering.</p>
       </div>
